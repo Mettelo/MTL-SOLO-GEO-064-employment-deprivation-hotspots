@@ -10,3 +10,12 @@ Publisher-listed sources reviewed 30 December 2026. Actual access and rights at 
 Scope: One English LAD or two adjacent LADs; 2025 employment deprivation domain (not overall IMD); 2021 LSOA codes/boundaries; national most-deprived decile 1; edge-sharing adjacency.
 
 Original data is not Mettelo-owned. Mettelo and participants must satisfy attribution, applicable share-alike and any third-party terms; avoid posting raw files unless cleared. Record actual version/hash in manifest.
+
+
+### Direct access and exact file selection
+
+- **[IoD 2025 File 7 CSV (all domains)](https://assets.publishing.service.gov.uk/media/691ded56d140bbbaa59a2a7d/File_7_IoD2025_All_Ranks_Scores_Deciles_Population_Denominators.csv)** — Corrected v2 publisher-listed all ranks, scores, deciles and denominators; 9.44 MB.
+- **[IoD File 2 Excel alternative](https://assets.publishing.service.gov.uk/media/691decfae39a085bda43efcd/File_2_IoD2025_Domains_of_Deprivation.xlsx)** — Use corrected workbook, Domains of deprivation; only required if File 7 unavailable.
+- **[ONS LSOA 2021 BGC V5](https://open-geography-portalx-ons.hub.arcgis.com/datasets/ons::lower-layer-super-output-areas-december-2021-boundaries-ew-bgc-v5-2)** — Official portal linked from catalogue; Download > GeoPackage or Shapefile. If unavailable search exact title at ONS Open Geography Portal.
+
+The direct file URLs above are publisher-listed links; some binary endpoints cannot be opened by the review crawler. If a link changes or a download fails, use the original publisher landing page and the indicated release/file name (do not silently substitute a different vintage). Record actual download, hash and licence. For interactive geographic downloads use the named catalogue or exact title; no raw data is bundled.

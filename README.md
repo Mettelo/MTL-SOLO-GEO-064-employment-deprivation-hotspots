@@ -19,6 +19,14 @@ You will deliver a focused, reproducible prototype or analysis, not a production
 2. **[ONS LSOA 2021 boundaries](https://ckan.publishing.service.gov.uk/dataset/lower-layer-super-output-areas-december-2021-boundaries-ew-bgc-v5)** — Download GeoPackage or Shapefile, filter to scoped codes; use correct 2021 boundary vintage.
    - Rights: ONS OGL with OS required attribution; https://www.ons.gov.uk/methodology/geography/licences
 
+### Direct access and exact file selection
+
+- **[IoD 2025 File 7 CSV (all domains)](https://assets.publishing.service.gov.uk/media/691ded56d140bbbaa59a2a7d/File_7_IoD2025_All_Ranks_Scores_Deciles_Population_Denominators.csv)** — Corrected v2 publisher-listed all ranks, scores, deciles and denominators; 9.44 MB.
+- **[IoD File 2 Excel alternative](https://assets.publishing.service.gov.uk/media/691decfae39a085bda43efcd/File_2_IoD2025_Domains_of_Deprivation.xlsx)** — Use corrected workbook, Domains of deprivation; only required if File 7 unavailable.
+- **[ONS LSOA 2021 BGC V5](https://open-geography-portalx-ons.hub.arcgis.com/datasets/ons::lower-layer-super-output-areas-december-2021-boundaries-ew-bgc-v5-2)** — Official portal linked from catalogue; Download > GeoPackage or Shapefile. If unavailable search exact title at ONS Open Geography Portal.
+
+The direct file URLs above are publisher-listed links; some binary endpoints cannot be opened by the review crawler. If a link changes or a download fails, use the original publisher landing page and the indicated release/file name (do not silently substitute a different vintage). Record actual download, hash and licence. For interactive geographic downloads use the named catalogue or exact title; no raw data is bundled.
+
 **What to look for:** LSOA code, local authority, employment deprivation decile, rank and score if available, geometry. Confirm rank direction and definition in publisher notes.
 
 **Scope:** One English LAD or two adjacent LADs; 2025 employment deprivation domain (not overall IMD); 2021 LSOA codes/boundaries; national most-deprived decile 1; edge-sharing adjacency.
@@ -40,6 +48,10 @@ Keep original files locally, document exact acquisition details and confirm righ
 3. **Build and analyse:** Mark national decile 1; define rook adjacency (shared edge length greater than declared small tolerance, not corner-touch), compute connected components among flagged polygons. Include singletons as clusters.
 4. **Evaluate and validate:** Map deciles and cluster IDs; rank clusters by count of flagged LSOAs, then declared deterministic tie-break (e.g. smallest code). Verify five joins and test adjacency manually.
 5. **Recommend and hand over:** Recommend up to three clusters for investigation; count neighbourhoods, not affected people, and avoid causal claims.
+
+**Recommended path:** Default: City of Doncaster (one LAD); use published 2025 employment domain, national decile 1 = most deprived.
+
+For exact software actions and first working example, follow the [Practical implementation walkthrough](project/PRACTICAL_WALKTHROUGH.md). **First successful checkpoint:** One employment-domain decile joins to its actual LSOA polygon; two example polygons sharing an edge are distinguished from polygons touching at a corner.
 
 **Tools:** QGIS and/or Python GeoPandas/Shapely, NetworkX optional; project CRS EPSG:27700 for shared edge length.
 

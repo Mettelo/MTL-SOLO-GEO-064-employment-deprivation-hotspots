@@ -15,6 +15,30 @@ Read [README](../README.md), [business case](BUSINESS_CONTEXT.md) and [brief](PR
 
 Open actual files, compare headers to publisher notes, record grain/units and observed row counts in [source manifest](../data/metadata/SOURCE_MANIFEST.md). **Checkpoint:** Identify a real LSOA code and employment deprivation decile, and join it to an ONS polygon.
 
+### Direct access and exact file selection
+
+- **[IoD 2025 File 7 CSV (all domains)](https://assets.publishing.service.gov.uk/media/691ded56d140bbbaa59a2a7d/File_7_IoD2025_All_Ranks_Scores_Deciles_Population_Denominators.csv)** — Corrected v2 publisher-listed all ranks, scores, deciles and denominators; 9.44 MB.
+- **[IoD File 2 Excel alternative](https://assets.publishing.service.gov.uk/media/691decfae39a085bda43efcd/File_2_IoD2025_Domains_of_Deprivation.xlsx)** — Use corrected workbook, Domains of deprivation; only required if File 7 unavailable.
+- **[ONS LSOA 2021 BGC V5](https://open-geography-portalx-ons.hub.arcgis.com/datasets/ons::lower-layer-super-output-areas-december-2021-boundaries-ew-bgc-v5-2)** — Official portal linked from catalogue; Download > GeoPackage or Shapefile. If unavailable search exact title at ONS Open Geography Portal.
+
+The direct file URLs above are publisher-listed links; some binary endpoints cannot be opened by the review crawler. If a link changes or a download fails, use the original publisher landing page and the indicated release/file name (do not silently substitute a different vintage). Record actual download, hash and licence. For interactive geographic downloads use the named catalogue or exact title; no raw data is bundled.
+
+## Practical tool instructions
+
+### Recommended starting choice
+Default: City of Doncaster (one LAD); use published 2025 employment domain, national decile 1 = most deprived.
+
+### First five practical steps
+1. Load File 7 in LibreOffice/pandas, select observed LSOA 2021 code, local authority name/code and Employment Deprivation Decile, not overall IMD or Income Deprivation. Confirm code uniqueness and valid 1–10 range; filter Doncaster using official LAD code/name from File 7.
+2. Open ONS 2021 LSOA layer in QGIS; Join attributes by field value using LSOA code. Keep codes without matching geometry in separate errors list. Extract study area and decile 1 polygons, repair invalid geometries with Fix geometries while recording changes; reproject to EPSG:27700.
+3. Recommended Python route: install geopandas, shapely, networkx; read the selected GeoPackage with `gpd.read_file`. Use `gdf.sindex.query` for candidate intersections; for distinct flagged polygons with shared boundary, evaluate their boundary intersection length. Define shared edge > 0.01 m (illustrative tolerance, assess at source precision), not a corner. Add undirected edges only for qualifying pairs; add every flagged code as node even if isolated.
+4. Use `nx.connected_components` to find transitive groups. Assign stable IDs by smallest LSOA code, rank by number of codes descending then smallest code. Join IDs back to polygons; map deciles and priority components, label boundary effects. Validate a synthetic edge/corner fixture plus five actual adjacency pairs visually in QGIS.
+5. Export GeoPackage, clusters CSV, map; compare flagged count to sum of cluster counts, report missing deciles and boundary limitations. No need to implement statistical hotspot significance.
+
+**Stop-and-check:** One employment-domain decile joins to its actual LSOA polygon; two example polygons sharing an edge are distinguished from polygons touching at a corner.
+
+[Dedicated walkthrough](PRACTICAL_WALKTHROUGH.md).
+
 ## Day 1–2 — Discovery
 
 Select a clear authority scope and employment domain only; verify national decile definition and distinguish scores/ranks.
