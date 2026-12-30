@@ -1,0 +1,6 @@
+test_id,test_name,procedure,expected,actual,status,evidence_path,remediation_retest
+"T1","Key/decile integrity","Check uniqueness, 1–10 and missing labels.","No duplicate; invalid/missing not silently mapped.","","NOT RUN","",""
+"T2","Spatial join","Audit five source codes/deciles and geometry validity.","Exact agreement or logged blocker.","","NOT RUN","",""
+"T3","Adjacency logic","Synthetic simple polygons sharing edge, corner only, or separated; check five actual neighbour pairs.","Only edge-sharing connects; same cluster transitive.","","NOT RUN","",""
+"T4","Component conservation","Sum component sizes and check each flagged code.","Each appears once; totals equal.","","NOT RUN","",""
+"T5","Rerun","Repeat from frozen data and adjacency rule.","Same assignments and rankings.","","NOT RUN","",""
