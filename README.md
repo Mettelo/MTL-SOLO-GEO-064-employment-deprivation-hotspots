@@ -14,7 +14,7 @@ You will deliver a focused, reproducible prototype or analysis, not a production
 
 ## 2. Start here: get the data
 
-**Download first:** [Data download and access guide](data/DOWNLOAD_GUIDE.md) — direct file links, alternate publisher routes, exact file choices, large-file handling and first data check.
+**Download first:** [Data download and access guide](data/DOWNLOAD_GUIDE.md) — direct file links, alternate publisher routes, exact file choices, large-file handling and first data check. For a first-time QGIS user, follow the [beginner walkthrough](data/DOWNLOAD_GUIDE.md#beginner-walkthrough--get-the-exact-data-into-qgis).
 
 - [Corrected File 7 CSV](https://assets.publishing.service.gov.uk/media/691ded56d140bbbaa59a2a7d/File_7_IoD2025_All_Ranks_Scores_Deciles_Population_Denominators.csv)
 - [Corrected File 2 XLSX](https://assets.publishing.service.gov.uk/media/691decfae39a085bda43efcd/File_2_IoD2025_Domains_of_Deprivation.xlsx)

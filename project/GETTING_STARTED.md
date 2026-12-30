@@ -8,6 +8,8 @@ Read [README](../README.md), [business case](BUSINESS_CONTEXT.md) and [brief](PR
 
 ## First session (30–90 minutes excluding downloads/install)
 
+**Before downloading:** use the [beginner data-to-QGIS walkthrough](../data/DOWNLOAD_GUIDE.md#beginner-walkthrough--get-the-exact-data-into-qgis) for exact required datasets, fallback routes, formats, file locations and opening steps.
+
 1. **[English Indices of Deprivation 2025](https://deprivation.communities.gov.uk/download-subset)** — Use specific local authorities, Employment Deprivation, LSOA, CSV, or download all data at https://deprivation.communities.gov.uk/download-all (CSV listed ~2.1 MB). Read glossary and confirm national employment domain decile/rank.
    - Rights: OGL v3 except otherwise noted; credit publisher.
 2. **[ONS LSOA 2021 boundaries](https://ckan.publishing.service.gov.uk/dataset/lower-layer-super-output-areas-december-2021-boundaries-ew-bgc-v5)** — Download GeoPackage or Shapefile, filter to scoped codes; use correct 2021 boundary vintage.
